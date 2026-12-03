@@ -1,105 +1,105 @@
 {
-  "generatedAt": "2026-12-01T22:53:23Z",
-  "totalDownloads": 827251,
+  "generatedAt": "2026-12-03T04:01:05Z",
+  "totalDownloads": 830422,
   "releaseCount": 234,
   "latestVersion": "0.3.93",
-  "latestVersionDownloads": 7768,
+  "latestVersionDownloads": 9471,
   "versions": [
     {
       "version": "0.3.93",
       "assetName": "home-assistant-0.3.93.tgz",
       "tagName": "home-assistant-0.3.93",
-      "downloadCount": 7768
+      "downloadCount": 9471
     },
     {
       "version": "0.3.92",
       "assetName": "home-assistant-0.3.92.tgz",
       "tagName": "home-assistant-0.3.92",
-      "downloadCount": 12537
+      "downloadCount": 13227
     },
     {
       "version": "0.3.91",
       "assetName": "home-assistant-0.3.91.tgz",
       "tagName": "home-assistant-0.3.91",
-      "downloadCount": 10073
+      "downloadCount": 10202
     },
     {
       "version": "0.3.90",
       "assetName": "home-assistant-0.3.90.tgz",
       "tagName": "home-assistant-0.3.90",
-      "downloadCount": 11842
+      "downloadCount": 12007
     },
     {
       "version": "0.3.89",
       "assetName": "home-assistant-0.3.89.tgz",
       "tagName": "home-assistant-0.3.89",
-      "downloadCount": 19313
+      "downloadCount": 19385
     },
     {
       "version": "0.3.88",
       "assetName": "home-assistant-0.3.88.tgz",
       "tagName": "home-assistant-0.3.88",
-      "downloadCount": 2056
+      "downloadCount": 2058
     },
     {
       "version": "0.3.87",
       "assetName": "home-assistant-0.3.87.tgz",
       "tagName": "home-assistant-0.3.87",
-      "downloadCount": 12465
+      "downloadCount": 12478
     },
     {
       "version": "0.3.86",
       "assetName": "home-assistant-0.3.86.tgz",
       "tagName": "home-assistant-0.3.86",
-      "downloadCount": 7712
+      "downloadCount": 7724
     },
     {
       "version": "0.3.85",
       "assetName": "home-assistant-0.3.85.tgz",
       "tagName": "home-assistant-0.3.85",
-      "downloadCount": 1528
+      "downloadCount": 1530
     },
     {
       "version": "0.3.84",
       "assetName": "home-assistant-0.3.84.tgz",
       "tagName": "home-assistant-0.3.84",
-      "downloadCount": 1818
+      "downloadCount": 1825
     },
     {
       "version": "0.3.83",
       "assetName": "home-assistant-0.3.83.tgz",
       "tagName": "home-assistant-0.3.83",
-      "downloadCount": 11428
+      "downloadCount": 11439
     },
     {
       "version": "0.3.82",
       "assetName": "home-assistant-0.3.82.tgz",
       "tagName": "home-assistant-0.3.82",
-      "downloadCount": 8037
+      "downloadCount": 8047
     },
     {
       "version": "0.3.81",
       "assetName": "home-assistant-0.3.81.tgz",
       "tagName": "home-assistant-0.3.81",
-      "downloadCount": 4775
+      "downloadCount": 4781
     },
     {
       "version": "0.3.80",
       "assetName": "home-assistant-0.3.80.tgz",
       "tagName": "home-assistant-0.3.80",
-      "downloadCount": 9107
+      "downloadCount": 9110
     },
     {
       "version": "0.3.79",
       "assetName": "home-assistant-0.3.79.tgz",
       "tagName": "home-assistant-0.3.79",
-      "downloadCount": 1679
+      "downloadCount": 1681
     },
     {
       "version": "0.3.78",
       "assetName": "home-assistant-0.3.78.tgz",
       "tagName": "home-assistant-0.3.78",
-      "downloadCount": 3556
+      "downloadCount": 3559
     },
     {
       "version": "0.3.77",
@@ -117,13 +117,13 @@
       "version": "0.3.75",
       "assetName": "home-assistant-0.3.75.tgz",
       "tagName": "home-assistant-0.3.75",
-      "downloadCount": 7653
+      "downloadCount": 7670
     },
     {
       "version": "0.3.74",
       "assetName": "home-assistant-0.3.74.tgz",
       "tagName": "home-assistant-0.3.74",
-      "downloadCount": 10592
+      "downloadCount": 10618
     },
     {
       "version": "0.3.73",
@@ -135,25 +135,25 @@
       "version": "0.3.72",
       "assetName": "home-assistant-0.3.72.tgz",
       "tagName": "home-assistant-0.3.72",
-      "downloadCount": 20486
+      "downloadCount": 20501
     },
     {
       "version": "0.3.71",
       "assetName": "home-assistant-0.3.71.tgz",
       "tagName": "home-assistant-0.3.71",
-      "downloadCount": 1845
+      "downloadCount": 1846
     },
     {
       "version": "0.3.70",
       "assetName": "home-assistant-0.3.70.tgz",
       "tagName": "home-assistant-0.3.70",
-      "downloadCount": 17435
+      "downloadCount": 17441
     },
     {
       "version": "0.3.69",
       "assetName": "home-assistant-0.3.69.tgz",
       "tagName": "home-assistant-0.3.69",
-      "downloadCount": 7195
+      "downloadCount": 7197
     },
     {
       "version": "0.3.68",
@@ -165,25 +165,25 @@
       "version": "0.3.67",
       "assetName": "home-assistant-0.3.67.tgz",
       "tagName": "home-assistant-0.3.67",
-      "downloadCount": 12169
+      "downloadCount": 12175
     },
     {
       "version": "0.3.66",
       "assetName": "home-assistant-0.3.66.tgz",
       "tagName": "home-assistant-0.3.66",
-      "downloadCount": 4572
+      "downloadCount": 4575
     },
     {
       "version": "0.3.65",
       "assetName": "home-assistant-0.3.65.tgz",
       "tagName": "home-assistant-0.3.65",
-      "downloadCount": 1108
+      "downloadCount": 1109
     },
     {
       "version": "0.3.64",
       "assetName": "home-assistant-0.3.64.tgz",
       "tagName": "home-assistant-0.3.64",
-      "downloadCount": 1574
+      "downloadCount": 1602
     },
     {
       "version": "0.3.63",
@@ -201,7 +201,7 @@
       "version": "0.3.61",
       "assetName": "home-assistant-0.3.61.tgz",
       "tagName": "home-assistant-0.3.61",
-      "downloadCount": 7071
+      "downloadCount": 7072
     },
     {
       "version": "0.3.60",
@@ -219,49 +219,49 @@
       "version": "0.3.58",
       "assetName": "home-assistant-0.3.58.tgz",
       "tagName": "home-assistant-0.3.58",
-      "downloadCount": 4548
+      "downloadCount": 4551
     },
     {
       "version": "0.3.57",
       "assetName": "home-assistant-0.3.57.tgz",
       "tagName": "home-assistant-0.3.57",
-      "downloadCount": 3795
+      "downloadCount": 3804
     },
     {
       "version": "0.3.56",
       "assetName": "home-assistant-0.3.56.tgz",
       "tagName": "home-assistant-0.3.56",
-      "downloadCount": 9176
+      "downloadCount": 9185
     },
     {
       "version": "0.3.55",
       "assetName": "home-assistant-0.3.55.tgz",
       "tagName": "home-assistant-0.3.55",
-      "downloadCount": 4023
+      "downloadCount": 4035
     },
     {
       "version": "0.3.54",
       "assetName": "home-assistant-0.3.54.tgz",
       "tagName": "home-assistant-0.3.54",
-      "downloadCount": 4535
+      "downloadCount": 4536
     },
     {
       "version": "0.3.53",
       "assetName": "home-assistant-0.3.53.tgz",
       "tagName": "home-assistant-0.3.53",
-      "downloadCount": 6644
+      "downloadCount": 6645
     },
     {
       "version": "0.3.52",
       "assetName": "home-assistant-0.3.52.tgz",
       "tagName": "home-assistant-0.3.52",
-      "downloadCount": 38683
+      "downloadCount": 38686
     },
     {
       "version": "0.3.51",
       "assetName": "home-assistant-0.3.51.tgz",
       "tagName": "home-assistant-0.3.51",
-      "downloadCount": 9231
+      "downloadCount": 9238
     },
     {
       "version": "0.3.50",
@@ -273,7 +273,7 @@
       "version": "0.3.49",
       "assetName": "home-assistant-0.3.49.tgz",
       "tagName": "home-assistant-0.3.49",
-      "downloadCount": 2119
+      "downloadCount": 2120
     },
     {
       "version": "0.3.48",
@@ -285,7 +285,7 @@
       "version": "0.3.47",
       "assetName": "home-assistant-0.3.47.tgz",
       "tagName": "home-assistant-0.3.47",
-      "downloadCount": 5057
+      "downloadCount": 5059
     },
     {
       "version": "0.3.46",
@@ -297,13 +297,13 @@
       "version": "0.3.45",
       "assetName": "home-assistant-0.3.45.tgz",
       "tagName": "home-assistant-0.3.45",
-      "downloadCount": 6717
+      "downloadCount": 6720
     },
     {
       "version": "0.3.44",
       "assetName": "home-assistant-0.3.44.tgz",
       "tagName": "home-assistant-0.3.44",
-      "downloadCount": 3688
+      "downloadCount": 3692
     },
     {
       "version": "0.3.43",
@@ -321,31 +321,31 @@
       "version": "0.3.41",
       "assetName": "home-assistant-0.3.41.tgz",
       "tagName": "home-assistant-0.3.41",
-      "downloadCount": 9792
+      "downloadCount": 9794
     },
     {
       "version": "0.3.40",
       "assetName": "home-assistant-0.3.40.tgz",
       "tagName": "home-assistant-0.3.40",
-      "downloadCount": 4496
+      "downloadCount": 4497
     },
     {
       "version": "0.3.39",
       "assetName": "home-assistant-0.3.39.tgz",
       "tagName": "home-assistant-0.3.39",
-      "downloadCount": 2332
+      "downloadCount": 2335
     },
     {
       "version": "0.3.38",
       "assetName": "home-assistant-0.3.38.tgz",
       "tagName": "home-assistant-0.3.38",
-      "downloadCount": 3475
+      "downloadCount": 3477
     },
     {
       "version": "0.3.37",
       "assetName": "home-assistant-0.3.37.tgz",
       "tagName": "home-assistant-0.3.37",
-      "downloadCount": 5928
+      "downloadCount": 5929
     },
     {
       "version": "0.3.36",
@@ -357,7 +357,7 @@
       "version": "0.3.35",
       "assetName": "home-assistant-0.3.35.tgz",
       "tagName": "home-assistant-0.3.35",
-      "downloadCount": 5924
+      "downloadCount": 5932
     },
     {
       "version": "0.3.34",
@@ -369,13 +369,13 @@
       "version": "0.3.33",
       "assetName": "home-assistant-0.3.33.tgz",
       "tagName": "home-assistant-0.3.33",
-      "downloadCount": 4707
+      "downloadCount": 4708
     },
     {
       "version": "0.3.32",
       "assetName": "home-assistant-0.3.32.tgz",
       "tagName": "home-assistant-0.3.32",
-      "downloadCount": 73611
+      "downloadCount": 73690
     },
     {
       "version": "0.3.31",
@@ -387,25 +387,25 @@
       "version": "0.3.30",
       "assetName": "home-assistant-0.3.30.tgz",
       "tagName": "home-assistant-0.3.30",
-      "downloadCount": 3914
+      "downloadCount": 3916
     },
     {
       "version": "0.3.29",
       "assetName": "home-assistant-0.3.29.tgz",
       "tagName": "home-assistant-0.3.29",
-      "downloadCount": 1362
+      "downloadCount": 1365
     },
     {
       "version": "0.3.28",
       "assetName": "home-assistant-0.3.28.tgz",
       "tagName": "home-assistant-0.3.28",
-      "downloadCount": 1061
+      "downloadCount": 1062
     },
     {
       "version": "0.3.27",
       "assetName": "home-assistant-0.3.27.tgz",
       "tagName": "home-assistant-0.3.27",
-      "downloadCount": 7626
+      "downloadCount": 7627
     },
     {
       "version": "0.3.26",
@@ -417,13 +417,13 @@
       "version": "0.3.25",
       "assetName": "home-assistant-0.3.25.tgz",
       "tagName": "home-assistant-0.3.25",
-      "downloadCount": 1387
+      "downloadCount": 1388
     },
     {
       "version": "0.3.24",
       "assetName": "home-assistant-0.3.24.tgz",
       "tagName": "home-assistant-0.3.24",
-      "downloadCount": 4298
+      "downloadCount": 4299
     },
     {
       "version": "0.3.23",
@@ -435,7 +435,7 @@
       "version": "0.3.22",
       "assetName": "home-assistant-0.3.22.tgz",
       "tagName": "home-assistant-0.3.22",
-      "downloadCount": 4377
+      "downloadCount": 4383
     },
     {
       "version": "0.3.21",
@@ -459,7 +459,7 @@
       "version": "0.3.18",
       "assetName": "home-assistant-0.3.18.tgz",
       "tagName": "home-assistant-0.3.18",
-      "downloadCount": 1302
+      "downloadCount": 1304
     },
     {
       "version": "0.3.17",
@@ -471,7 +471,7 @@
       "version": "0.3.16",
       "assetName": "home-assistant-0.3.16.tgz",
       "tagName": "home-assistant-0.3.16",
-      "downloadCount": 2594
+      "downloadCount": 2595
     },
     {
       "version": "0.3.15",
@@ -489,7 +489,7 @@
       "version": "0.3.13",
       "assetName": "home-assistant-0.3.13.tgz",
       "tagName": "home-assistant-0.3.13",
-      "downloadCount": 3149
+      "downloadCount": 3150
     },
     {
       "version": "0.3.12",
@@ -501,13 +501,13 @@
       "version": "0.3.11",
       "assetName": "home-assistant-0.3.11.tgz",
       "tagName": "home-assistant-0.3.11",
-      "downloadCount": 4854
+      "downloadCount": 4856
     },
     {
       "version": "0.3.10",
       "assetName": "home-assistant-0.3.10.tgz",
       "tagName": "home-assistant-0.3.10",
-      "downloadCount": 10866
+      "downloadCount": 10879
     },
     {
       "version": "0.3.9",
@@ -537,13 +537,13 @@
       "version": "0.3.5",
       "assetName": "home-assistant-0.3.5.tgz",
       "tagName": "home-assistant-0.3.5",
-      "downloadCount": 2273
+      "downloadCount": 2280
     },
     {
       "version": "0.3.4",
       "assetName": "home-assistant-0.3.4.tgz",
       "tagName": "home-assistant-0.3.4",
-      "downloadCount": 11869
+      "downloadCount": 11870
     },
     {
       "version": "0.3.3",
@@ -573,7 +573,7 @@
       "version": "0.2.119",
       "assetName": "home-assistant-0.2.119.tgz",
       "tagName": "home-assistant-0.2.119",
-      "downloadCount": 7644
+      "downloadCount": 7645
     },
     {
       "version": "0.2.118",
@@ -603,7 +603,7 @@
       "version": "0.2.114",
       "assetName": "home-assistant-0.2.114.tgz",
       "tagName": "home-assistant-0.2.114",
-      "downloadCount": 4290
+      "downloadCount": 4311
     },
     {
       "version": "0.2.113",
@@ -627,7 +627,7 @@
       "version": "0.2.110",
       "assetName": "home-assistant-0.2.110.tgz",
       "tagName": "home-assistant-0.2.110",
-      "downloadCount": 3251
+      "downloadCount": 3253
     },
     {
       "version": "0.2.109",
@@ -759,7 +759,7 @@
       "version": "0.2.88",
       "assetName": "home-assistant-0.2.88.tgz",
       "tagName": "home-assistant-0.2.88",
-      "downloadCount": 1999
+      "downloadCount": 2000
     },
     {
       "version": "0.2.87",
@@ -795,13 +795,13 @@
       "version": "0.2.82",
       "assetName": "home-assistant-0.2.82.tgz",
       "tagName": "home-assistant-0.2.82",
-      "downloadCount": 1636
+      "downloadCount": 1640
     },
     {
       "version": "0.2.81",
       "assetName": "home-assistant-0.2.81.tgz",
       "tagName": "home-assistant-0.2.81",
-      "downloadCount": 1827
+      "downloadCount": 1833
     },
     {
       "version": "0.2.80",
@@ -813,7 +813,7 @@
       "version": "0.2.79",
       "assetName": "home-assistant-0.2.79.tgz",
       "tagName": "home-assistant-0.2.79",
-      "downloadCount": 1882
+      "downloadCount": 1884
     },
     {
       "version": "0.2.78",
@@ -837,7 +837,7 @@
       "version": "0.2.75",
       "assetName": "home-assistant-0.2.75.tgz",
       "tagName": "home-assistant-0.2.75",
-      "downloadCount": 1600
+      "downloadCount": 1601
     },
     {
       "version": "0.2.74",
@@ -849,7 +849,7 @@
       "version": "0.2.73",
       "assetName": "home-assistant-0.2.73.tgz",
       "tagName": "home-assistant-0.2.73",
-      "downloadCount": 1556
+      "downloadCount": 1558
     },
     {
       "version": "0.2.72",
@@ -861,7 +861,7 @@
       "version": "0.2.71",
       "assetName": "home-assistant-0.2.71.tgz",
       "tagName": "home-assistant-0.2.71",
-      "downloadCount": 1421
+      "downloadCount": 1422
     },
     {
       "version": "0.2.70",
@@ -1413,7 +1413,7 @@
   "topVersions": [
     {
       "version": "0.3.32",
-      "downloadCount": 73611
+      "downloadCount": 73690
     },
     {
       "version": "0.2.102",
@@ -1421,7 +1421,7 @@
     },
     {
       "version": "0.3.52",
-      "downloadCount": 38683
+      "downloadCount": 38686
     },
     {
       "version": "0.3.73",
@@ -1433,15 +1433,15 @@
     },
     {
       "version": "0.3.72",
-      "downloadCount": 20486
+      "downloadCount": 20501
     },
     {
       "version": "0.3.89",
-      "downloadCount": 19313
+      "downloadCount": 19385
     },
     {
       "version": "0.3.70",
-      "downloadCount": 17435
+      "downloadCount": 17441
     },
     {
       "version": "0.2.116",
@@ -1449,7 +1449,7 @@
     },
     {
       "version": "0.3.92",
-      "downloadCount": 12537
+      "downloadCount": 13227
     }
   ]
 }
