@@ -2,5 +2,20 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update the Home Assistant appVersion in the chart from stable GitHub releases",
+      "managerFilePatterns": [
+        "/(^|/)charts/home-assistant/Chart\\.yaml$/"
+      ],
+      "matchStrings": [
+        "appVersion:\\s*'?(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)'?"
+      ],
+      "depNameTemplate": "home-assistant/home-assistant",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    }
   ]
 }
