@@ -2,5 +2,35 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update the Home Assistant appVersion in the chart from stable GitHub releases",
+      "managerFilePatterns": [
+        "/(^|/)charts/home-assistant/Chart\\.yaml$/"
+      ],
+      "matchStrings": [
+        "appVersion:\\s*'?(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)'?"
+      ],
+      "depNameTemplate": "home-assistant/core",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Watchdog for check_ha_release.yml, which normally bumps appVersion and releases within an hour. A PR from this rule means that workflow has been stuck for 12 hours.",
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchDepNames": [
+        "home-assistant/core"
+      ],
+      "minimumReleaseAge": "12 hours",
+      "prBodyNotes": [
+        "**Watchdog:** `check_ha_release.yml` should have bumped `appVersion` and released the chart within an hour of this Home Assistant release. Check its recent runs first; re-running it is usually the fix, and Renovate closes this PR once `main` has the new version. If you merge this PR instead, run **Release Charts** (`version_part=patch`) by hand afterwards."
+      ]
+    }
   ]
 }
