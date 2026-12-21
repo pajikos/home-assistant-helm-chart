@@ -15,6 +15,9 @@ spec:
   ingress:
     {{- toYaml .Values.networkPolicy.ingress | nindent 4 }}
   {{- end }}
+  {{- if not (or .Values.networkPolicy.ingress .Values.networkPolicy.egress .Values.networkPolicy.policyTypes) }}
+  {{- fail "networkPolicy: at least one of ingress, egress or policyTypes must be set (an empty NetworkPolicy would silently become deny-all-ingress)" }}
+  {{- end }}
   policyTypes:
   {{- if .Values.networkPolicy.policyTypes }}
     {{- toYaml .Values.networkPolicy.policyTypes | nindent 4 }}
