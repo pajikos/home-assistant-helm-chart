@@ -168,6 +168,14 @@ httpRoute:
   #  - path:
   #      type: PathPrefix
   #      value: /
+  # Filters applied to the route rule, e.g. request/response header modifiers
+  # (optional; omitted when empty)
+  filters: []
+  #  - type: RequestHeaderModifier
+  #    requestHeaderModifier:
+  #      set:
+  #        - name: X-Forwarded-Proto
+  #          value: https
 
 # Additional ingresses for exposing Home Assistant on different paths/hosts
 # Useful for IoT devices that don't support TLS or need specific path routing

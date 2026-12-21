@@ -58,6 +58,10 @@ jobs:
         if: steps.list-changed.outputs.changed == 'true'
         run: kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
 
+      - name: Install Gateway API CRDs
+        if: steps.list-changed.outputs.changed == 'true'
+        run: kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.1/standard-install.yaml
+
       - name: Run chart-testing (install)
         if: steps.list-changed.outputs.changed == 'true'
         run: ct install --target-branch ${{ github.event.repository.default_branch }}
