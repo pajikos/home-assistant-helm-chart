@@ -1,70 +1,62 @@
 name: Auto-update latest HA version
 on:
+  # GitHub delays and drops scheduled runs under load: an hourly cron produced
+  # a run only every 4-25 hours in late 2026. A denser cron gives it more
+  # chances; runs with nothing to do finish in seconds.
   schedule:
-    - cron:  '23 * * * *'
+    - cron: '4,19,34,49 * * * *'
+  # Also the entry point for manual checks and for an external trigger.
   workflow_dispatch:
 
+# A queued run waits for the running one (including its release) instead of
+# racing it. A run that waits for the image can take up to an hour.
+concurrency:
+  group: ha-release-check
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
 jobs:
-  get-version:
+  bump:
     runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.check.outputs.version }}
     steps:
       - uses: actions/checkout@v7
         with:
-          token: ${{ secrets.REPO_SCOPED_TOKEN }}
-      - name: Prepare git
+          # Branch tip, not the sha pinned when the run was queued (issue #194).
+          ref: ${{ github.ref }}
+
+      - name: Find a newer stable release with a published image
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/workflows/check_ha_release.sh
+
+      - name: Commit appVersion bump
+        if: steps.check.outputs.version != ''
+        env:
+          HA_VERSION: ${{ steps.check.outputs.version }}
         run: |
           git config user.name "GitHub Action"
           git config user.email "action@github.com"
-      - name: Fetch ha release version
-        id: ha-version
-        run: |
-          HA_VERSION=$(curl -sL https://api.github.com/repos/home-assistant/home-assistant/releases/latest | jq -r ".tag_name")
-          if [[ -z "$HA_VERSION" || "$HA_VERSION" == "null" ]]; then
-            echo "Returned HA version is null or empty, exiting."
-            exit 1
-          fi
-          if ! [[ "$HA_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+ ]]; then
-            echo "HA_VERSION does not contain a version in semver format."
-            exit 1
-          fi
-          echo "Setting appVersion to $HA_VERSION in Chart.yaml"
           sed -i "s/^appVersion:.*/appVersion: $HA_VERSION/" charts/home-assistant/Chart.yaml
-          git add charts/home-assistant/Chart.yaml
-          echo "UPDATED=true" >> $GITHUB_ENV
-          git commit -m "Updated Home Assistant version to $HA_VERSION" || EXIT_CODE=$?
-          if [ "$EXIT_CODE" -ne 0 ]; then
-            echo "Probably no changes to commit, exiting."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-      # - name: Fetch code server release version
-      #   id: code-server-version
-      #   run: |
-      #     CODE_SERVER_VERSION_WITH_PREFIX=$(curl -sL https://api.github.com/repos/coder/code-server/releases/latest | jq -r ".tag_name")
-      #     if [ -z "$CODE_SERVER_VERSION_WITH_PREFIX" ]; then
-      #       echo "Returned Code Server version is null or empty, exiting."
-      #       exit 1
-      #     fi
-      #     CODE_SERVER_VERSION=$(echo $CODE_SERVER_VERSION_WITH_PREFIX | sed 's/^v//')
-      #     echo "Setting code server version to $CODE_SERVER_VERSION"
-      #     sed -i '/^addons:/,/^\w/{ s/\(tag: \).*$/\1"'$CODE_SERVER_VERSION'"/ }' charts/home-assistant/values.yaml
-      #     git add charts/home-assistant/values.yaml
-      #     git commit -m "Updated code-server version to $CODE_SERVER_VERSION" || EXIT_CODE=$?
-      #     if [ "$EXIT_CODE" -ne 0 ]; then
-      #       echo "Probably no changes to commit, exiting."
-      #       echo "changed=false" >> "$GITHUB_OUTPUT"
-      #     else
-      #       echo "changed=true" >> "$GITHUB_OUTPUT"
-      #     fi
-      - name: Commit latest release version
-        run: |
-          git config user.name "GitHub Action"
-          git config user.email "action@github.com"
+          git commit -am "Updated Home Assistant version to $HA_VERSION"
           git push
-      - name: Run second step if the previous was successful
-        # if: steps.ha-version.outputs.changed == 'true' || steps.code-server-version.outputs.changed == 'true'
-        if: steps.ha-version.outputs.changed == 'true'
-        uses: benc-uk/workflow-dispatch@v1
-        with:
-          workflow: Release Charts
+
+  # Calling the release directly, instead of dispatching a separate run, keeps
+  # it in this run and on the commit pushed above.
+  release:
+    needs: bump
+    if: needs.bump.outputs.version != ''
+    permissions:
+      contents: write
+      packages: write
+    uses: ./.github/workflows/build-helm-chart-release.yaml
+    with:
+      version_part: patch
+    secrets: inherit

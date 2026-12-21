@@ -13,13 +13,22 @@ on:
         description: 'Which part of the version to increment? (major, minor, patch)'
         required: true
         default: 'patch'
-
-concurrency:
-  group: gh-pages-publish
-  cancel-in-progress: false
+  # Called by check_ha_release.yml right after it commits a new appVersion.
+  workflow_call:
+    inputs:
+      version_part:
+        type: string
+        default: 'patch'
 
 jobs:
   release:
+    # On the job rather than the workflow so it also applies when this file
+    # runs as a reusable workflow. queue: max keeps every waiting publisher;
+    # the default would cancel a pending release when another run queues.
+    concurrency:
+      group: gh-pages-publish
+      cancel-in-progress: false
+      queue: max
     # depending on default permission settings for your org (contents being read-only or read-write for workloads), you will have to add permissions
     # see: https://docs.github.com/en/actions/security-guides/automatic-token-authentication#modifying-the-permissions-for-the-github_token
     permissions:
@@ -30,10 +39,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          # Check out the branch tip, not the sha pinned at dispatch time. The
-          # HA bump workflow dispatches this one right after pushing, and GitHub
-          # sometimes resolves the ref to the pre-push commit, which makes the
-          # release commit below fail with a non-fast-forward push (issue #194).
+          # Check out the branch tip, not the sha the run started from. The HA
+          # bump workflow calls this one right after pushing the appVersion
+          # commit, which github.sha does not include (issue #194).
           ref: ${{ github.ref }}
           fetch-depth: 0
 
@@ -51,7 +59,9 @@ jobs:
         run: pip install pyyaml yq
 
       - name: Update SemVer in config.yaml
-        run: python .github/workflows/update_version.py ${{ github.event.inputs.version_part }}
+        env:
+          VERSION_PART: ${{ inputs.version_part }}
+        run: python .github/workflows/update_version.py "$VERSION_PART"
 
       - name: Get latest release version
         id: get_latest_release
