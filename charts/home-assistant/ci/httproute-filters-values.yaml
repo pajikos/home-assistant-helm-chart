@@ -1,0 +1,20 @@
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: example-gateway
+      namespace: gateway-system
+      sectionName: https
+  hostnames:
+    - homeassistant.example.com
+  matches:
+    - path:
+        type: PathPrefix
+        value: /
+  filters:
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        set:
+          - name: X-Forwarded-Proto
+            value: https
+          - name: X-Forwarded-Port
+            value: '443'

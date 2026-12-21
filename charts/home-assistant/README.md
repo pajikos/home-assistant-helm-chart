@@ -100,6 +100,7 @@ This document provides detailed configuration options for the Home Assistant Hel
 | `httpRoute.parentRefs` | Parent Gateways the HTTPRoute attaches to | `[]` |
 | `httpRoute.hostnames` | Hostnames matched by the HTTPRoute | `[]` |
 | `httpRoute.matches` | Route match rules (defaults to a PathPrefix `/` match) | `[]` |
+| `httpRoute.filters` | Filters applied to the HTTPRoute rule (e.g. header modifiers) | `[]` |
 | `resources` | Resource settings for the container | `{}` |
 | `nodeSelector` | Node selector settings for scheduling the pod on specific nodes | `{}` |
 | `tolerations` | Tolerations settings for scheduling the pod based on node taints | `[]` |

@@ -168,6 +168,14 @@ httpRoute:
   #  - path:
   #      type: PathPrefix
   #      value: /
+  # Filters applied to the route rule, e.g. request/response header modifiers
+  # (optional; omitted when empty)
+  filters: []
+  #  - type: RequestHeaderModifier
+  #    requestHeaderModifier:
+  #      set:
+  #        - name: X-Forwarded-Proto
+  #          value: https
 
 # -- Define network policy targeting managed pod
 networkPolicy:
@@ -552,7 +560,7 @@ addons:
       # Image pull policy for the code-server image
       pullPolicy: IfNotPresent
       # Tag for the code-server image
-      tag: "4.145.2"
+      tag: "4.151.0"
     # Authentication settings for the code-server addon
     auth:
       # Enable or disable authentication (if disabled, --auth none is used)

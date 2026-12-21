@@ -1,0 +1,110 @@
+suite: HTTPRoute rendering
+templates:
+  - templates/httproute.yaml
+tests:
+  - it: does not render the HTTPRoute when disabled
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: renders parentRefs, hostnames and a default path match when enabled
+    set:
+      httpRoute.enabled: true
+      httpRoute.parentRefs:
+        - name: example-gateway
+          namespace: gateway-system
+          sectionName: https
+      httpRoute.hostnames:
+        - homeassistant.example.com
+    asserts:
+      - hasDocuments:
+          count: 1
+      - equal:
+          path: spec.parentRefs[0].name
+          value: example-gateway
+      - equal:
+          path: spec.parentRefs[0].namespace
+          value: gateway-system
+      - equal:
+          path: spec.parentRefs[0].sectionName
+          value: https
+      - equal:
+          path: spec.hostnames[0]
+          value: homeassistant.example.com
+      - equal:
+          path: spec.rules[0].matches[0].path.type
+          value: PathPrefix
+      - equal:
+          path: spec.rules[0].matches[0].path.value
+          value: /
+      - equal:
+          path: spec.rules[0].backendRefs[0].port
+          value: 8080
+
+  - it: renders custom matches when provided
+    set:
+      httpRoute.enabled: true
+      httpRoute.parentRefs:
+        - name: example-gateway
+      httpRoute.matches:
+        - path:
+            type: Exact
+            value: /api
+    asserts:
+      - equal:
+          path: spec.rules[0].matches[0].path.type
+          value: Exact
+      - equal:
+          path: spec.rules[0].matches[0].path.value
+          value: /api
+
+  - it: renders filters inside the rule when set
+    set:
+      httpRoute.enabled: true
+      httpRoute.parentRefs:
+        - name: example-gateway
+      httpRoute.filters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            set:
+              - name: X-Forwarded-Proto
+                value: https
+              - name: X-Forwarded-Port
+                value: '443'
+    asserts:
+      - equal:
+          path: spec.rules[0].filters[0].type
+          value: RequestHeaderModifier
+      - equal:
+          path: spec.rules[0].filters[0].requestHeaderModifier.set[0].name
+          value: X-Forwarded-Proto
+      - equal:
+          path: spec.rules[0].filters[0].requestHeaderModifier.set[0].value
+          value: https
+      - equal:
+          path: spec.rules[0].filters[0].requestHeaderModifier.set[1].name
+          value: X-Forwarded-Port
+      - equal:
+          path: spec.rules[0].filters[0].requestHeaderModifier.set[1].value
+          value: '443'
+
+  - it: omits filters when not set
+    set:
+      httpRoute.enabled: true
+      httpRoute.parentRefs:
+        - name: example-gateway
+    asserts:
+      - notExists:
+          path: spec.rules[0].filters
+
+  - it: points the backendRef at the release service
+    release:
+      name: my-release
+    set:
+      httpRoute.enabled: true
+      httpRoute.parentRefs:
+        - name: example-gateway
+    asserts:
+      - equal:
+          path: spec.rules[0].backendRefs[0].name
+          value: my-release-home-assistant
