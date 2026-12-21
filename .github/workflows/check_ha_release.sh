@@ -13,10 +13,15 @@ set -euo pipefail
 chart_dir=${CHART_DIR:-charts/home-assistant}
 wait_minutes=${IMAGE_WAIT_MINUTES:-60}
 
+# Prints only the output of the successful attempt: gh api writes the error
+# body to stdout when a request fails, which must not end up in the result.
 retry() {
-  local attempt
+  local attempt out
   for attempt in 1 2 3 4 5; do
-    "$@" && return 0
+    if out=$("$@"); then
+      printf '%s\n' "$out"
+      return 0
+    fi
     echo "Attempt $attempt failed: $*" >&2
     sleep $((attempt * 10))
   done
@@ -55,21 +60,25 @@ if [[ "$repository" != ghcr.io/* ]]; then
 fi
 path=${repository#ghcr.io/}
 
+# Each request is time-bounded so a stalled connection cannot outlast the
+# wait deadline below.
+curl_opts=(-fsS --connect-timeout 10 --max-time 30 --retry 3 --retry-max-time 60)
+
 image_ready() {
   local token platforms
-  token=$(curl -fsS --retry 3 "https://ghcr.io/token?scope=repository:$path:pull" | jq -r .token) || return 1
-  platforms=$(curl -fsS --retry 3 \
+  token=$(curl "${curl_opts[@]}" "https://ghcr.io/token?scope=repository:$path:pull" | jq -r .token) || return 1
+  platforms=$(curl "${curl_opts[@]}" \
     -H "Authorization: Bearer $token" \
     -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json" \
     "https://ghcr.io/v2/$path/manifests/$latest" |
-    jq -r '[.manifests[]?.platform.architecture] | join(" ")') || return 1
+    jq -r '[.manifests[]? | select(.platform.os == "linux") | .platform.architecture] | join(" ")') || return 1
   [[ " $platforms " == *" amd64 "* && " $platforms " == *" arm64 "* ]]
 }
 
 deadline=$(($(date +%s) + wait_minutes * 60))
 until image_ready; do
   if (($(date +%s) >= deadline)); then
-    echo "::error::Image $repository:$latest (amd64 + arm64) is still not published after ${wait_minutes} minutes."
+    echo "::error::Image $repository:$latest (linux/amd64 + linux/arm64) is still not published after ${wait_minutes} minutes."
     exit 1
   fi
   echo "Waiting for $repository:$latest to be published..."

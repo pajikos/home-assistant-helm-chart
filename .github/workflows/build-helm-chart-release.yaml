@@ -23,10 +23,12 @@ on:
 jobs:
   release:
     # On the job rather than the workflow so it also applies when this file
-    # runs as a reusable workflow.
+    # runs as a reusable workflow. queue: max keeps every waiting publisher;
+    # the default would cancel a pending release when another run queues.
     concurrency:
       group: gh-pages-publish
       cancel-in-progress: false
+      queue: max
     # depending on default permission settings for your org (contents being read-only or read-write for workloads), you will have to add permissions
     # see: https://docs.github.com/en/actions/security-guides/automatic-token-authentication#modifying-the-permissions-for-the-github_token
     permissions:
