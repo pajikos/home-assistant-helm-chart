@@ -466,6 +466,15 @@ persistence:
   matchLabels: {}
   matchExpressions: {}
 
+# add extra containers into the pod
+additionalContainers: []
+# - name: sidecar
+#   image: sidecar2mqtt
+#   imagePullPolicy: IfNotPresent
+#   env:
+#   - name: MQTT_HOST
+#     value: 'mosquitto'
+
 # if you need any additional volumes, you can define them here
 additionalVolumes: []
   # - name: custom-components
